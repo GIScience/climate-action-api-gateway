@@ -7,6 +7,11 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased](https://gitlab.heigit.org/climate-action/api-gateway/-/compare/2.9.1...main)
 
+### Added
+
+- a sender env var config `assert_db_status` to toggle the database check (default: True).
+  Disabling it is discouraged!
+
 ## [2.10.0](https://gitlab.heigit.org/climate-action/api-gateway/-/releases/2.10.0) - 2026-11-19
 
 ### Changed

@@ -52,6 +52,7 @@ class PluginInfoResponse(PluginInfoFinal, Coder):
 
 class SenderSettings(BaseSettings):
     assert_plugin_version: bool = True
+    assert_db_status: bool = True
     task_send_sent_event: bool = True
     result_expires: Optional[int] = None
     deduplicate_computations: bool = True
@@ -76,7 +77,7 @@ class CelerySender:
         self.backend_db = BackendDatabase(
             connection_string=settings.db_connection_string,
             user_agent=f'CeleryPlatform/{climatoology.__version__}',
-            assert_db_status=True,
+            assert_db_status=sender_config.assert_db_status,
         )
         self.deduplicate_computations = sender_config.deduplicate_computations
 
