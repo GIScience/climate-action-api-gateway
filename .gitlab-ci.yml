@@ -65,8 +65,12 @@ test_climatoology_main:
       - .venv
   before_script:
     - *test-before-script
-    - poetry add git+https://gitlab.heigit.org/climate-action/climatoology.git@main
-    - poetry add --group test git+https://gitlab.heigit.org/climate-action/climatoology.git@main[fixtures]
+    # Remove climatoology from the lock and pyproject file, but don't remove it from the env (--lock)
+    # This is required because it is specified in two locations in cannot be easily updated
+    - poetry remove --lock climatoology
+    # Note that climatoology is added as if it was a "fresh" dependency.
+    # Therefore, its transitive dependencies are updated (or better: installed in the latest compatible version)
+    - poetry add git+https://gitlab.heigit.org/climate-action/climatoology.git@main[fixtures]
     - poetry sync --with test,dev
   script:
     - poetry run pytest -x
