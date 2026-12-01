@@ -11,9 +11,9 @@ readme = "README.md"
 
 requires-python = ">=3.13.5,<3.14"
 dependencies = [
-    "fastapi (>=0.162.0,<0.163.0)",
+    "fastapi (>=0.165.0,<0.166.0)",
     "starlette (>=1.0.0,<2.0.0)",
-    "uvicorn[standard] (>=0.54.0,<0.55.0)",
+    "uvicorn[standard] (>=0.55.0,<0.56.0)",
     "fastapi-cache2[memcache] (>=0.2.2,<0.3.0)",
     "climatoology @ git+https://gitlab.heigit.org/climate-action/climatoology.git@7.6.1",
     "celery (==5.7)",
