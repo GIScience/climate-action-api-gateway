@@ -157,7 +157,6 @@ build_release:
   script:
     - |
       buildah build \
-        --layers \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
         .
     - |
