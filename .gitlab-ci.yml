@@ -158,8 +158,6 @@ build_release:
     - |
       buildah build \
         --layers \
-        --cache-from ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
-        --cache-to ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
         .
     - |
