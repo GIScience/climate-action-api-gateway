@@ -3,6 +3,8 @@
 __pycache__/
 .idea/
 .vscode/
+.gitlab-ci-local/
+
 .env.base
 .env.gateway
 .env.sender
