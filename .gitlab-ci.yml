@@ -148,22 +148,23 @@ build_staging:
 
 build_release:
   stage: build
-  tags: [ k8s ]
+  tags: [ buildah ]
   rules:
     - if: $CI_COMMIT_TAG
-  image: docker.io/docker:cli
   before_script:
-    - echo ${CI_DOCKER_TOKEN} | docker --config ~/ca_config login ${REGISTRY_URL} -u ${CI_DOCKER_USER} --password-stdin
-    - docker --config ~/ca_config buildx create --use --name=kube --driver remote tcp://amd64-buildkit-service.ci-cd.svc:1234
+    - export REGISTRY_AUTH_FILE="$(mktemp -d)/auth.json"
+    - buildah login -u ${CI_DOCKER_USER} --password ${CI_DOCKER_TOKEN} ${REGISTRY_URL}
   script:
     - |
-      docker --config ~/ca_config \
-        buildx build \
-        --builder=kube \
-        --platform=linux/amd64 \
+      buildah build \
+        --layers \
+        --cache-from ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
+        --cache-to ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
-        --push \
         .
+    - |
+      buildah push \
+        ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG}
 
 include:
   - template: Jobs/Container-Scanning.gitlab-ci.yml
@@ -171,8 +172,8 @@ container_scanning:
   stage: build
   needs:
     - build_staging
-#  rules:
-#    - !reference [ build_staging, rules ]
+  rules:
+    - !reference [ build_staging, rules ]
   variables:
     CS_REGISTRY_USER: "${CI_DOCKER_USER}"
     CS_REGISTRY_PASSWORD: "${CI_DOCKER_TOKEN}"
@@ -207,8 +208,8 @@ deploy_staging:
   tags: [ k8s-kta ]
   needs:
     - build_staging
-#  rules:
-#    - !reference [ build_staging, rules ]
+  rules:
+    - !reference [ build_staging, rules ]
   image: repo.heigit.org/heigit/argocd-cli:latest
   script:
     - |
