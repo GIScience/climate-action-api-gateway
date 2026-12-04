@@ -131,7 +131,7 @@ build_staging:
 #    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
   before_script:
     #- export REGISTRY_AUTH_FILE="$(mktemp -d)/auth.json"
-    - echo ${CI_DOCKER_TOKEN} | buildah login -u ${CI_DOCKER_USER} --password-stdin ${REGISTRY_URL}
+    - buildah login -u ${CI_DOCKER_USER} --password ${CI_DOCKER_TOKEN} ${REGISTRY_URL}
   script:
     - |
       buildah build \
