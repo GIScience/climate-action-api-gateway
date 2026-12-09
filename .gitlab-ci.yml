@@ -138,6 +138,7 @@ build_staging:
         --layers \
         --cache-from ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
         --cache-to ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
+        --platform linux/amd64 \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:devel \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:staging \
         .
@@ -157,7 +158,7 @@ build_release:
   script:
     - |
       buildah build \
-        --platform=linux/amd64 \
+        --platform linux/amd64 \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
         .
     - |
