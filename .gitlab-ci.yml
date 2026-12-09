@@ -136,8 +136,8 @@ build_staging:
     - |
       buildah build \
         --layers \
-        --cache-from ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
-        --cache-to ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME} \
+        --cache-from ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}-buildcache \
+        --cache-to ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}-buildcache \
         --platform linux/amd64 \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:devel \
         --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:staging \
