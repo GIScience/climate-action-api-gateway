@@ -7,6 +7,10 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased](https://gitlab.heigit.org/climate-action/api-gateway/-/compare/2.9.1...main)
 
+### Changed
+
+- moved to [buildah](https://buildah.io/) in the CI for building docker images
+
 ### Added
 
 - a sender env var config `assert_db_status` to toggle the database check (default: True).
