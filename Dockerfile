@@ -11,7 +11,7 @@ ARG POETRY_VIRTUALENVS_IN_PROJECT=true
 RUN --mount=type=cache,target=$HOME/.cache/pip \
     python3 -m venv $POETRY_HOME && \
     $POETRY_HOME/bin/pip install poetry==2.*
-ARG PATH="$POETRY_HOME/bin:$PATH"
+ENV PATH="$POETRY_HOME/bin:$PATH"
 
 # Workdir in build image and deployment image must be equal for poetry generated shebangs to work
 WORKDIR /home/gateway
