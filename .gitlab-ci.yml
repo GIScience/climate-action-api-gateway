@@ -191,9 +191,9 @@ test_container_scan_threshold:
   script:
     - vulnerabilities="$(jq '.vulnerabilities | length // 0' "gl-container-scanning-report.json")"
     - |
-      if [ "$vulnerabilities" -gt "${CS_VULN_ERROR_THRESHOLD:-0}" ]; then
+      if [ "$vulnerabilities" -ge "${CS_VULN_ERROR_THRESHOLD:-0}" ]; then
         echo "ERROR: There are $vulnerabilities vulnerabilities in the built staging image. Try to reduce it below ${CS_VULN_ERROR_THRESHOLD:-0}." && exit 2;
-      elif [ "$vulnerabilities" -gt "${CS_VULN_WARN_THRESHOLD:-0}" ]; then
+      elif [ "$vulnerabilities" -ge "${CS_VULN_WARN_THRESHOLD:-0}" ]; then
         echo "WARN: There are $vulnerabilities vulnerabilities in the built staging image. Try to reduce it below ${CS_VULN_WARN_THRESHOLD:-0}." && exit 1;
       else
         echo "INFO: There are $vulnerabilities vulnerabilities in the built staging image." && exit 0;
