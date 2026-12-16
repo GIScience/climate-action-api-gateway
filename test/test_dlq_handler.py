@@ -1,4 +1,3 @@
-import uuid
 from unittest.mock import Mock, patch
 
 import pytest
@@ -14,11 +13,15 @@ from api_gateway.dlq_handler import CeleryDLQHandler
 
 
 @pytest.fixture
-def default_dlq_handler(db_fixture_basic, set_basic_envs):
+def default_dlq_handler(
+    db_fixture_with_tables,
+    backend_with_computation_registered,
+    set_basic_envs,
+):
     # Don't use the default celery_app fixture, because we don't want to mess with its configuration (e.g. queues)
 
     # Use the pytest-postgresql as backend so that task states can be updated (to revoked)
-    conn_str = connection_to_string(db_fixture_basic)
+    conn_str = connection_to_string(db_fixture_with_tables)
     dlq_celery_app = Celery('test_dlq_app', backend=f'db+{conn_str}')
     with patch('api_gateway.dlq_handler.Celery', return_value=dlq_celery_app):
         dlq_handler = CeleryDLQHandler()
@@ -57,10 +60,10 @@ def test_dlq_config_matches(
     assert plugin_dlq_routing_key == expected_dlq_routing_key
 
 
-def test_dlq_handler_marks_task_revoked(default_dlq_handler):
+def test_dlq_handler_marks_task_revoked(default_dlq_handler, general_uuid):
     """Assert that tasks that arrive in the DLQ get marked as revoked"""
 
-    correlation_uuid = str(uuid.uuid4())
+    correlation_uuid = str(general_uuid)
     plugin_id = 'test_plugin'
     args_str = '[]'
     kwargs_str = """

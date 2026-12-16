@@ -734,7 +734,7 @@ test = ["pytest-cov"]
 
 [[package]]
 name = "climatoology"
-version = "7.6.1"
+version = "7.7.0"
 description = "This package provides the underlying functionality to implement Climate Action Operators and Plugins and to interact with the backend."
 optional = false
 python-versions = ">=3.13,<3.14"
@@ -771,7 +771,7 @@ pyproj = ">=3.0.0,<4.0.0"
 pytest = {version = ">=9.0.0,<10.0.0", optional = true}
 pytest-alembic = {version = ">=0.13.0,<0.14.0", optional = true}
 pytest-mock = {version = ">=3.0.0,<4.0.0", optional = true}
-pytest-postgresql = {version = ">=9.0.0,<10.0.0", optional = true}
+pytest-postgresql = {version = ">=10.0.0,<11.0.0", optional = true}
 rasterio = ">=1.0.0,<2.0.0"
 rasterstats = ">=0.21.0,<0.22.0"
 requests = ">=2.0.0,<3.0.0"
@@ -781,16 +781,17 @@ sentinelhub = ">=3.0.0,<4.0.0"
 shapely = ">=2.0.0,<3.0.0"
 sqlalchemy = {version = ">=2.0.0,<3.0.0", extras = ["postgresql-psycopgbinary"]}
 sqlalchemy-utils = ">=0.43.0,<0.44.0"
+tippecanoe = ">=2.0.0,<3.0.0"
 urllib3 = ">=2.0.0,<3.0.0"
 
 [package.extras]
-fixtures = ["freezegun (>=1.0.0,<2.0.0)", "moto[s3] (>=5.0.0,<6.0.0)", "pytest (>=9.0.0,<10.0.0)", "pytest-alembic (>=0.13.0,<0.14.0)", "pytest-mock (>=3.0.0,<4.0.0)", "pytest-postgresql (>=9.0.0,<10.0.0)", "responses (>=0.26.0,<0.27.0)"]
+fixtures = ["freezegun (>=1.0.0,<2.0.0)", "moto[s3] (>=5.0.0,<6.0.0)", "pytest (>=9.0.0,<10.0.0)", "pytest-alembic (>=0.13.0,<0.14.0)", "pytest-mock (>=3.0.0,<4.0.0)", "pytest-postgresql (>=10.0.0,<11.0.0)", "responses (>=0.26.0,<0.27.0)"]
 
 [package.source]
 type = "git"
 url = "https://gitlab.heigit.org/climate-action/climatoology.git"
-reference = "7.6.1"
-resolved_reference = "cc3eea751b49b9d6a299fd110888af7e5f3a41ea"
+reference = "7.7.0"
+resolved_reference = "b524ce31632b648b75335fd1ad2d77806a0a73a3"
 
 [[package]]
 name = "colorama"
@@ -3201,14 +3202,14 @@ dev = ["pre-commit", "pytest-asyncio", "tox"]
 
 [[package]]
 name = "pytest-postgresql"
-version = "9.1.1"
+version = "10.0.0"
 description = "Postgresql fixtures and fixture factories for Pytest."
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["test"]
 files = [
-    {file = "pytest_postgresql-9.1.1-py3-none-any.whl", hash = "sha256:fcd6e100d9d5550c3192c8386afa6632c2963ca808b0617d47ed16dd037a224c"},
-    {file = "pytest_postgresql-9.1.1.tar.gz", hash = "sha256:9a4673870bde284ed200a7efb496ad7a90024348231f0d5be0d72946423a220f"},
+    {file = "pytest_postgresql-10.0.0-py3-none-any.whl", hash = "sha256:447c81c7d389ba0f6209cecba37e5ee2ff14127058ed491a3c831f6744d7fe94"},
+    {file = "pytest_postgresql-10.0.0.tar.gz", hash = "sha256:fff4ccd1edd8131ae528fc6236eb11c3502678a2870624fb0ea304e6268dee8d"},
 ]
 
 [package.dependencies]
@@ -3216,7 +3217,7 @@ mirakuru = ">=2.6.0"
 packaging = "*"
 port-for = ">=0.7.3"
 psycopg = ">=3.0.0"
-pytest = ">=8.2"
+pytest = ">=8.4"
 
 [package.extras]
 async = ["aiofiles (>=23.0)", "pytest-asyncio (>=1.4)"]
@@ -4050,6 +4051,28 @@ xml = ["lxml"]
 zarr = ["fsspec", "kerchunk", "zarr (>=3.3.0)"]
 
 [[package]]
+name = "tippecanoe"
+version = "2.72.0"
+description = "Builds vector tilesets from large (or small) collections of GeoJSON, FlatGeobuf, or CSV features"
+optional = false
+python-versions = ">=3.7"
+groups = ["main", "test"]
+files = [
+    {file = "tippecanoe-2.72.0-py2.py3-none-macosx_10_14_x86_64.whl", hash = "sha256:2316b800fdec59d85c24726d4fe910c3f822af067a825f8d2d5579a8815627be"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-macosx_11_0_arm64.whl", hash = "sha256:958b1ba08a06f416690a21714a22ca40462f1251d2d2821dea7624a9034da1f3"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:2c27c220467df763ac75f4643d84315d9e933c76aad7c7599238cf42be713eec"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:4d8f5c576b8cefc3f83eff679c55f6484a1d421b055e3ec1e7d340ffcf0ce3cc"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:0dcc13af896ea7c369a09627009a7181cc36136aef29d80874469e1aac75cc94"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:cd35371d108b6a3f75517ca10b461c3c0a6110797d5b465ff504fee149136179"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:d5edbb8021617ee4adac5e23c74c470c347697b6ced43a08ae4aeb61b76b1a89"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_i686.whl", hash = "sha256:79e1055037372f4ee55672c2fe21d6de32a6376935f9cf1154f37549dfa11cb1"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_ppc64le.whl", hash = "sha256:3fcfd34f52b55d63d3c28780288e0f9c941bdf475abe98108aadf638a9361831"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_s390x.whl", hash = "sha256:0e59dd25192407cc19f978637a0d04b2f0eae98daf4f93968f24a0883f7f18d6"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:77b5d0606bf73b5afd378b62c11e4fbfa52ad1609bd9f1094ef4ddf231457326"},
+    {file = "tippecanoe-2.72.0.tar.gz", hash = "sha256:89a1878a368694097cf02adb66774f9f1832f438bd4791c9e37eb3d39c245c25"},
+]
+
+[[package]]
 name = "tomli"
 version = "2.5.0"
 description = "A lil' TOML parser"
@@ -4712,4 +4735,4 @@ test = ["pytest", "pytest-cov"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13.5,<3.14"
-content-hash = "7e09132f4fdf77fdf1ae5e6a374b41470b58b881e173c8c047927ee6accdaaa1"
+content-hash = "480e212819491018465482af14082c22384c703ae049c8a10ab34feaefed2414"
