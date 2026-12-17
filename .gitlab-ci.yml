@@ -213,8 +213,8 @@ deploy_staging:
   script:
     - |
       argocd app actions \
-        run ca-staging/${ARGOCD_STAGING_APPLICATION_NAME} \
+        run ${K8S_STAGING_NAMESPACE}/${ARGOCD_STAGING_APPLICATION_NAME} \
         restart --kind Deployment \
         --server ${ARGOCD_SERVER} \
         --auth-token ${ARGOCD_AUTH_TOKEN}\
-        --resource-name can-${CI_PROJECT_NAME}
+        --resource-name ${K8S_DEPLOYMENT_NAME}
