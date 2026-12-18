@@ -11,11 +11,12 @@ repos:
       - id: check-yaml
         exclude: .gitlab-ci.yml
       - id: check-added-large-files
+        args: [ --enforce-all ]
       - id: detect-private-key
       - id: trailing-whitespace
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.12.2
+    rev: v0.12.9
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [ --fix ]
       - id: ruff-format
